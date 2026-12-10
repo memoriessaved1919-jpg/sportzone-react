@@ -1,0 +1,16 @@
+.app-nav {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  padding: 20px;
+  background: #1b1464;
+}
+
+.app-nav a {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.app-nav a:hover {
+  color: #ffd84d;
+}
