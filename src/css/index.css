@@ -1,7 +1,7 @@
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
-    "Helvetica Neue", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -9,4 +9,27 @@ body {
 a {
   text-decoration: none;
   color: inherit;
+}
+
+/* SportZone logotipi (navbar va footerda) */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo img {
+  height: 34px;
+}
+
+.brand-logo span {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.brand-logo span b {
+  font-weight: 400;
+  color: #c6ff00;
 }

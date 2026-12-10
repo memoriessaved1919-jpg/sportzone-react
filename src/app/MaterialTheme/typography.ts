@@ -1,4 +1,5 @@
 export default {
+	fontFamily: "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
 	h1: {
 		fontWeight: 500,
 		fontSize: 35,

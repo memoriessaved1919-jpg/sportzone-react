@@ -10,20 +10,20 @@ const light = {
   palette: {
     mode: "light",
     background: {
-      default: "#f5f6fa",
+      default: "#f4f4f2",
       paper: common.white,
     },
     primary: {
-      main: "#6440fb", // binafsha: tugmalar, havolalar
-      contrastText: common.white,
+      main: "#c6ff00", // neon-yashil: asosiy aksent (tugmalar, badge)
+      contrastText: "#0b0b0b",
     },
     secondary: {
-      main: "#ffd84d", // sariq: urg'u (badge, belgilar)
-      contrastText: "#1b1464",
+      main: "#0b0b0b", // qora: ikkinchi darajali tugmalar
+      contrastText: common.white,
     },
     text: {
-      primary: "#1b1464",
-      secondary: "#5f6577",
+      primary: "#0b0b0b",
+      secondary: "#5c5c5c",
     },
   },
   components: {
@@ -37,7 +37,7 @@ const light = {
     MuiCssBaseline: {
       styleOverrides: {
         html: { height: "100%" },
-        body: { background: "#f5f6fa", height: "100%", minHeight: "100%" },
+        body: { background: "#f4f4f2", height: "100%", minHeight: "100%" },
       },
     },
   },

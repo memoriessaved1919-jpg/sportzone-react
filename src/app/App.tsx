@@ -1,22 +1,22 @@
-import { Link, Route, Switch } from "react-router-dom";
+import { Route, Switch, useLocation } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
 import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
+import HomeNavbar from "./components/headers/HomeNavbar";
+import OtherNavbar from "./components/headers/OtherNavbar";
+import Footer from "./components/footer";
 import "../css/app.css";
+import "../css/navbar.css";
+import "../css/footer.css";
 
 function App() {
+  const location = useLocation();
+
   return (
     <>
-      {/* Vaqtinchalik menyu: 14-bosqichda Navbar bilan almashadi */}
-      <nav className="app-nav">
-        <Link to="/">Home</Link>
-        <Link to="/products">Products</Link>
-        <Link to="/orders">Orders</Link>
-        <Link to="/member-page">My Page</Link>
-        <Link to="/help">Help</Link>
-      </nav>
+      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
 
       <Switch>
         <Route path="/products">
@@ -35,6 +35,8 @@ function App() {
           <HomePage />
         </Route>
       </Switch>
+
+      <Footer />
     </>
   );
 }

@@ -1,0 +1,331 @@
+/* ===== HOME NAVBAR ===== */
+.home-navbar {
+  width: 100%;
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+  background: url("/public/img/banner.svg") center / cover no-repeat;
+}
+
+.home-navbar .navbar-container,
+.other-navbar .navbar-container {
+  margin-top: 32px;
+}
+
+.navbar-container .menu {
+  height: 50px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-container .menu .links {
+  min-width: 600px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-container .menu .links .login-button {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #c6ff00;
+  color: #0b0b0b;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: none;
+}
+
+.navbar-container .menu .links .login-button:hover {
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.navbar-container .menu .user-avatar {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  border: 2px solid #c6ff00;
+  cursor: pointer;
+}
+
+.hover-line a {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.underline {
+  display: block;
+  color: #c6ff00 !important;
+  border-bottom: solid 2px #c6ff00;
+}
+
+.hover-line::after {
+  display: block;
+  content: "";
+  border-bottom: solid 2px #c6ff00;
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  transition: transform 250ms ease-in-out;
+}
+
+.hover-line:hover::after {
+  transform: scaleX(1);
+}
+
+/* ===== HERO ===== */
+.home-navbar .header-frame {
+  margin-top: 70px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.home-navbar .header-frame .detail {
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-navbar .season-tag {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c6ff00;
+}
+
+.home-navbar .head-main-txt {
+  margin-top: 22px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 112px;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.home-navbar .head-main-txt span {
+  color: #c6ff00;
+}
+
+.home-navbar .wel-txt {
+  margin-top: 26px;
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.home-navbar .service-txt {
+  margin-top: 8px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.home-navbar .signup {
+  margin-top: 40px;
+  display: flex;
+  gap: 14px;
+}
+
+.home-navbar .signup .signup-button,
+.home-navbar .signup .shop-button {
+  height: 56px;
+  padding: 0 34px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: none;
+}
+
+.home-navbar .signup .signup-button {
+  background: #ffffff;
+  color: #0b0b0b;
+}
+
+.home-navbar .signup .signup-button:hover {
+  background: #c6ff00;
+}
+
+.home-navbar .signup .shop-button {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.home-navbar .signup .shop-button:hover {
+  border-color: #c6ff00;
+  color: #c6ff00;
+}
+
+.home-navbar .logo-frame {
+  position: relative;
+  width: 520px;
+  height: 460px;
+  perspective: 900px;
+  --rx: 0deg;
+  --ry: 0deg;
+}
+
+/* orqa fondagi neon shar */
+.home-navbar .hero-ball {
+  position: absolute;
+  inset: 0 30px 0 30px;
+  background: url("/public/img/hero.svg") center / contain no-repeat;
+  transform: rotateX(calc(var(--rx) * 0.4)) rotateY(calc(var(--ry) * 0.4));
+  transition: transform 300ms ease-out;
+}
+
+/* krossovka: sichqonchaga qarab 3D buriladi */
+.home-navbar .hero-shoe-wrap {
+  position: absolute;
+  left: 40px;
+  right: 20px;
+  top: 120px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 300ms ease-out;
+}
+
+/* krossovka: havoda suzib turadi */
+.home-navbar .hero-shoe {
+  width: 100%;
+  transform: rotate(-12deg) translateZ(60px);
+  filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.45));
+  animation: shoe-float 4s ease-in-out infinite;
+}
+
+/* yerga tushgan soya: krossovka ko'tarilganda kichrayadi */
+.home-navbar .hero-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 300px;
+  height: 26px;
+  margin-left: -150px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+  animation: shadow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes shoe-float {
+  0%, 100% { transform: rotate(-12deg) translateY(0) translateZ(60px); }
+  50% { transform: rotate(-9deg) translateY(-22px) translateZ(60px); }
+}
+
+@keyframes shadow-pulse {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.78); opacity: 0.6; }
+}
+
+/* ===== MICRO-INTERACTIONS (tugmalar) ===== */
+.navbar-container .menu .links .login-button,
+.home-navbar .signup .signup-button,
+.home-navbar .signup .shop-button {
+  transition: transform 180ms ease, background-color 180ms ease,
+    color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.navbar-container .menu .links .login-button:hover,
+.home-navbar .signup .signup-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(198, 255, 0, 0.35);
+}
+
+.home-navbar .signup .shop-button:hover {
+  transform: translateY(-3px);
+}
+
+.navbar-container .menu .links .login-button:active,
+.home-navbar .signup .signup-button:active,
+.home-navbar .signup .shop-button:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.btn-arrow {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 200ms ease;
+}
+
+.signup-button:hover .btn-arrow {
+  transform: translateX(6px);
+}
+
+/* savat ikonkasi: hoverda silkinadi */
+.cart-button:hover svg {
+  animation: cart-shake 450ms ease;
+}
+
+@keyframes cart-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-6deg); }
+}
+
+/* ===== TICKER (yuguruvchi lenta) ===== */
+.ticker {
+  margin-top: auto;
+  width: 100%;
+  overflow: hidden;
+  background: #c6ff00;
+  color: #0b0b0b;
+  padding: 14px 0;
+}
+
+.ticker .ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-move 28s linear infinite;
+}
+
+.ticker .ticker-track span {
+  padding: 0 28px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== OTHER NAVBAR ===== */
+.other-navbar {
+  width: 100%;
+  height: 280px;
+  display: flex;
+  background: url("/public/img/banner.svg") center / cover no-repeat;
+}
+
+/* Animatsiyani o'chirib qo'ygan foydalanuvchilar uchun (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  .home-navbar .hero-shoe,
+  .home-navbar .hero-shadow,
+  .ticker .ticker-track {
+    animation: none;
+  }
+  .home-navbar .hero-shoe-wrap,
+  .home-navbar .hero-ball {
+    transition: none;
+  }
+}
