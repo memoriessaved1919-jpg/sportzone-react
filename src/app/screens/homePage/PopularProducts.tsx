@@ -1,17 +1,23 @@
 import { Box, Container, Stack } from "@mui/material";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
-import { NavLink } from "react-router-dom";
+import { NavLink, useHistory } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { createSelector } from "@reduxjs/toolkit";
 import ProductCard from "../../components/productCard";
+import { retrievePopularProducts } from "./selector";
+import { serverApi } from "../../../lib/config";
+import { Product } from "../../../lib/types/product";
 
-// 16-bosqichda backenddan (order=productViews) keladigan ma'lumot bilan almashadi
-const popularProducts = [
-  { productName: "Nike Mercurial Vapor 16 Elite", productPrice: 189000, productCollection: "FOOTBALL", productViews: 248, productImages: ["/img/products/football-boots-red-side.jpg"] },
-  { productName: "Pro Staff Tennis Racket", productPrice: 249000, productCollection: "TENNIS", productViews: 197, productImages: ["/img/products/tennis-racket-hand.jpg"] },
-  { productName: "Indoor Game Basketball", productPrice: 69000, productCollection: "BASKETBALL", productViews: 163, productImages: ["/img/products/basketball-ball-classic.jpg"] },
-  { productName: "Adjustable Dumbbell 20kg", productPrice: 129000, productCollection: "FITNESS", productViews: 142, productImages: ["/img/products/dumbbell-chrome.jpg"] },
-];
+/** REDUX SLICE & SELECTOR **/
+const popularProductsRetriever = createSelector(
+  retrievePopularProducts,
+  (popularProducts) => ({ popularProducts })
+);
 
 export default function PopularProducts() {
+  const history = useHistory();
+  const { popularProducts } = useSelector(popularProductsRetriever);
+
   return (
     <div className="popular-frame">
       <Container>
@@ -26,15 +32,16 @@ export default function PopularProducts() {
 
         {popularProducts.length !== 0 ? (
           <Box className="product-grid">
-            {popularProducts.map((product) => (
+            {popularProducts.map((product: Product) => (
               <ProductCard
-                key={product.productName}
+                key={product._id}
                 name={product.productName}
                 price={product.productPrice}
-                image={product.productImages[0]}
+                image={`${serverApi}/${product.productImages[0]}`}
                 collection={product.productCollection}
                 views={product.productViews}
                 badge="HOT"
+                onClick={() => history.push(`/products/${product._id}`)}
               />
             ))}
           </Box>

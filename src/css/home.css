@@ -411,3 +411,8 @@
     transition: none;
   }
 }
+
+/* qora fonda "ma'lumot yo'q" yozuvi oq rangda ko'rinsin */
+.active-users-frame .no-data {
+  color: rgba(255, 255, 255, 0.6);
+}

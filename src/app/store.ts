@@ -1,8 +1,9 @@
 import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
+import HomePageReducer from "./screens/homePage/slice";
 
 export const store = configureStore({
   reducer: {
-    // 16-bosqichda sahifalar slice'lari shu yerga qo'shiladi
+    homePage: HomePageReducer,
   },
 });
 

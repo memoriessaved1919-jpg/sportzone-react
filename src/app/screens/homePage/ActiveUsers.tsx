@@ -1,15 +1,19 @@
 import { Box, Container, Stack } from "@mui/material";
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
+import { useSelector } from "react-redux";
+import { createSelector } from "@reduxjs/toolkit";
+import { retrieveTopUsers } from "./selector";
+import { serverApi } from "../../../lib/config";
+import { Member } from "../../../lib/types/member";
 
-// 16-bosqichda backenddagi /member/top-users API bilan almashadi
-const activeUsers = [
-  { memberNick: "Martin", memberPoints: 42, memberImage: "/icons/default-user.svg" },
-  { memberNick: "Jisoo", memberPoints: 37, memberImage: "/icons/default-user.svg" },
-  { memberNick: "Aziz", memberPoints: 31, memberImage: "/icons/default-user.svg" },
-  { memberNick: "Minho", memberPoints: 26, memberImage: "/icons/default-user.svg" },
-];
+/** REDUX SLICE & SELECTOR **/
+const topUsersRetriever = createSelector(retrieveTopUsers, (topUsers) => ({
+  topUsers,
+}));
 
 export default function ActiveUsers() {
+  const { topUsers } = useSelector(topUsersRetriever);
+
   return (
     <div className="active-users-frame">
       <Container>
@@ -20,22 +24,27 @@ export default function ActiveUsers() {
           <Box className="section-sub">Most active SportZone members</Box>
         </Stack>
 
-        {activeUsers.length !== 0 ? (
+        {topUsers.length !== 0 ? (
           <Box className="users-grid">
-            {activeUsers.map((member, index) => (
-              <Stack className="user-card" key={member.memberNick}>
-                <Box className="user-rank">#{index + 1}</Box>
-                <img className="user-img" src={member.memberImage} alt={member.memberNick} />
-                <Box className="user-nick">{member.memberNick}</Box>
-                <Box className="user-points">
-                  <EmojiEventsOutlinedIcon sx={{ fontSize: 18 }} />
-                  {member.memberPoints} points
-                </Box>
-              </Stack>
-            ))}
+            {topUsers.map((member: Member, index: number) => {
+              const imagePath = member.memberImage
+                ? `${serverApi}/${member.memberImage}`
+                : "/icons/default-user.svg";
+              return (
+                <Stack className="user-card" key={member._id}>
+                  <Box className="user-rank">#{index + 1}</Box>
+                  <img className="user-img" src={imagePath} alt={member.memberNick} />
+                  <Box className="user-nick">{member.memberNick}</Box>
+                  <Box className="user-points">
+                    <EmojiEventsOutlinedIcon sx={{ fontSize: 18 }} />
+                    {member.memberPoints} points
+                  </Box>
+                </Stack>
+              );
+            })}
           </Box>
         ) : (
-          <Box className="no-data">No active users!</Box>
+          <Box className="no-data">No active users yet!</Box>
         )}
       </Container>
     </div>
