@@ -1,7 +1,6 @@
 import { Badge, Box, Button, Container, IconButton, Stack } from "@mui/material";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { NavLink } from "react-router-dom";
-import { MouseEvent, useRef } from "react";
 
 const tickerItems = [
   "Football",
@@ -14,25 +13,6 @@ const tickerItems = [
 
 export default function HomeNavbar() {
   const authMember = null; // 18-bosqichda haqiqiy login holati bilan almashadi
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  /** HANDLERS **/
-  const heroTiltHandler = (e: MouseEvent<HTMLDivElement>) => {
-    const box = heroRef.current;
-    if (!box) return;
-    const rect = box.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 ... 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    box.style.setProperty("--rx", `${(-y * 14).toFixed(2)}deg`);
-    box.style.setProperty("--ry", `${(x * 18).toFixed(2)}deg`);
-  };
-
-  const heroResetHandler = () => {
-    const box = heroRef.current;
-    if (!box) return;
-    box.style.setProperty("--rx", "0deg");
-    box.style.setProperty("--ry", "0deg");
-  };
 
   return (
     <div className="home-navbar">
@@ -122,18 +102,6 @@ export default function HomeNavbar() {
               ) : null}
             </Box>
           </Stack>
-          <Box
-            className="logo-frame"
-            ref={heroRef}
-            onMouseMove={heroTiltHandler}
-            onMouseLeave={heroResetHandler}
-          >
-            <div className="hero-ball"></div>
-            <div className="hero-shoe-wrap">
-              <img className="hero-shoe" src="/img/hero-shoe.svg" alt="SportZone sneaker" />
-            </div>
-            <div className="hero-shadow"></div>
-          </Box>
         </Stack>
       </Container>
 
