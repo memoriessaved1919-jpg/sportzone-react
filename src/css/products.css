@@ -1,0 +1,378 @@
+/* ===== PRODUCTS (ro'yxat) ===== */
+.products {
+  width: 100%;
+  padding: 70px 0 100px;
+}
+
+.products-head {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.page-title {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #0b0b0b;
+}
+
+.page-title span {
+  -webkit-text-stroke: 2px #0b0b0b;
+  color: transparent;
+}
+
+.search-box {
+  width: 340px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid transparent;
+  transition: border-color 180ms ease;
+}
+
+.search-box:focus-within {
+  border-color: #0b0b0b;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  color: #0b0b0b;
+}
+
+.products-filter {
+  margin-top: 36px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.collection-tabs {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 11, 11, 0.15);
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #0b0b0b;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.filter-chip:hover {
+  border-color: #0b0b0b;
+  transform: translateY(-2px);
+}
+
+.filter-chip.active {
+  background: #0b0b0b;
+  border-color: #0b0b0b;
+  color: #c6ff00;
+}
+
+.sort-box {
+  align-items: center;
+  gap: 4px;
+}
+
+.sort-box .sort-label {
+  margin-right: 8px;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+.sort-box .sort-button {
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 600;
+  color: #5c5c5c;
+}
+
+.sort-box .sort-button.active {
+  background: #c6ff00;
+  color: #0b0b0b;
+}
+
+.result-count {
+  margin: 28px 0 20px;
+  font-size: 14px;
+  color: #8a8a8a;
+}
+
+.pagination-box {
+  margin-top: 50px;
+  align-items: center;
+}
+
+.pagination-box .Mui-selected {
+  background: #0b0b0b !important;
+  color: #c6ff00;
+}
+
+/* ===== CHOSEN PRODUCT (bitta mahsulot) ===== */
+.chosen-product {
+  width: 100%;
+  padding: 50px 0 100px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b0b0b;
+  transition: gap 180ms ease;
+}
+
+.back-link:hover {
+  gap: 14px;
+}
+
+.chosen-wrap {
+  margin-top: 30px;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.gallery {
+  flex: 1.1;
+  gap: 14px;
+}
+
+.gallery .main-image {
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+  aspect-ratio: 1 / 1;
+}
+
+.gallery .main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.gallery .main-image:hover img {
+  transform: scale(1.06);
+}
+
+.gallery .thumbs {
+  gap: 12px;
+}
+
+.gallery .thumb {
+  width: 92px;
+  height: 92px;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #ffffff;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 180ms ease, border-color 180ms ease;
+}
+
+.gallery .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery .thumb:hover,
+.gallery .thumb.active {
+  opacity: 1;
+}
+
+.gallery .thumb.active {
+  border-color: #0b0b0b;
+}
+
+.chosen-product .info {
+  flex: 1;
+  padding-top: 10px;
+}
+
+.info .info-top {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info .info-collection {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #8a8a8a;
+}
+
+.info .info-views {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #8a8a8a;
+}
+
+.info .info-brand {
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #5c5c5c;
+}
+
+.info .info-name {
+  margin-top: 6px;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 52px;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: #0b0b0b;
+}
+
+.info .info-price {
+  margin-top: 18px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0b0b0b;
+}
+
+.info .info-desc {
+  margin-top: 18px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.1);
+  font-size: 16px;
+  line-height: 1.7;
+  color: #5c5c5c;
+}
+
+.info .info-row {
+  margin-top: 20px;
+  align-items: center;
+  gap: 18px;
+}
+
+.info .info-label {
+  width: 60px;
+  font-size: 14px;
+  color: #8a8a8a;
+}
+
+.info .info-size {
+  font-weight: 700;
+  background: #0b0b0b;
+  color: #c6ff00;
+}
+
+.info .in-stock {
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.info .out-stock {
+  font-weight: 600;
+  color: #d32f2f;
+}
+
+.info .buy-row {
+  margin-top: 34px;
+  gap: 14px;
+}
+
+.info .quantity {
+  height: 58px;
+  align-items: center;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 0 6px;
+}
+
+.info .quantity button {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b0b0b;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.info .quantity button:hover {
+  background: #f1f1ee;
+}
+
+.info .quantity span {
+  min-width: 36px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.info .add-basket-button {
+  flex: 1;
+  height: 58px;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease,
+    color 180ms ease;
+}
+
+.info .add-basket-button:hover {
+  background: #c6ff00;
+  color: #0b0b0b;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(198, 255, 0, 0.4);
+}
+
+.info .add-basket-button:hover .btn-arrow {
+  transform: translateX(6px);
+}
+
+.info .add-basket-button:active {
+  transform: scale(0.97);
+}
+
+.info .delivery-note {
+  margin-top: 22px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #5c5c5c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-chip,
+  .gallery .main-image img,
+  .info .add-basket-button {
+    transition: none;
+  }
+}

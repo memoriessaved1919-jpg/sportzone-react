@@ -1,6 +1,7 @@
 import { Box, Chip, Stack } from "@mui/material";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
+import "../../../css/productCard.css";
 
 interface ProductCardProps {
   name: string;
@@ -10,17 +11,24 @@ interface ProductCardProps {
   size?: string;
   views?: number;
   badge?: string;
+  onClick?: () => void;
 }
 
 export default function ProductCard(props: ProductCardProps) {
-  const { name, price, image, collection, size, views, badge } = props;
+  const { name, price, image, collection, size, views, badge, onClick } = props;
 
   return (
-    <Box className="sz-card product-card">
+    <Box className="sz-card product-card" onClick={onClick}>
       <Box className="product-img-box">
         {badge ? <span className="product-badge">{badge}</span> : null}
         <img className="sz-card-img" src={image} alt={name} />
-        <button className="add-cart-btn" aria-label="Add to cart">
+        <button
+          className="add-cart-btn"
+          aria-label="Add to cart"
+          onClick={(e) => {
+            e.stopPropagation(); // kartochka bosilishi (sahifaga o'tish) ishlamasin
+          }}
+        >
           <AddShoppingCartIcon fontSize="small" />
         </button>
       </Box>

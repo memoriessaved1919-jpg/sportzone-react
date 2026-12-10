@@ -1,0 +1,136 @@
+/* ProductCard komponenti va mahsulotlar grid'i (Home va Products sahifalarida ishlatiladi) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.product-card .product-img-box {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.product-card .product-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card .product-badge {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  top: 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #c6ff00;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* savatga qo'shish tugmasi: kartochka hover bo'lganda pastdan chiqadi */
+.product-card .add-cart-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c6ff00;
+  color: #0b0b0b;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 220ms ease, transform 220ms ease, background 180ms ease;
+}
+
+.product-card:hover .add-cart-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card .add-cart-btn:hover {
+  background: #0b0b0b;
+  color: #c6ff00;
+}
+
+.product-card .add-cart-btn:active {
+  transform: scale(0.9);
+}
+
+.product-card .product-info {
+  padding: 18px 20px 22px;
+}
+
+.product-card .product-meta {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-card .product-collection {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #8a8a8a;
+}
+
+.product-card .product-views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+.product-card .product-name {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0b0b0b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card .product-bottom {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-card .product-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0b0b0b;
+}
+
+.product-card .product-size {
+  font-weight: 600;
+  background: #f1f1ee;
+}
+
+.no-data {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 18px;
+  color: #5c5c5c;
+}
+
