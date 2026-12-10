@@ -1,0 +1,135 @@
+/* ===== HELP PAGE ===== */
+.help-page {
+  width: 100%;
+  padding: 70px 0 100px;
+}
+
+.help-tabs {
+  margin-top: 36px;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.12);
+}
+
+.help-tabs .MuiTab-root {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8a8a8a;
+}
+
+.help-tabs .MuiTab-root.Mui-selected {
+  color: #0b0b0b;
+}
+
+.help-tabs .MuiTabs-indicator {
+  height: 3px;
+  background: #c6ff00;
+}
+
+/* FAQ */
+.faq-list {
+  margin-top: 28px;
+  gap: 12px;
+}
+
+.faq-item {
+  border-radius: 18px !important;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.faq-item::before {
+  display: none;
+}
+
+.faq-item .MuiAccordionSummary-root {
+  min-height: 64px;
+  padding: 0 24px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.faq-item.Mui-expanded .MuiAccordionSummary-root {
+  background: #0b0b0b;
+  color: #c6ff00;
+}
+
+.faq-item.Mui-expanded .MuiAccordionSummary-expandIconWrapper {
+  color: #c6ff00;
+}
+
+.faq-item .MuiAccordionDetails-root {
+  padding: 20px 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #5c5c5c;
+}
+
+/* RULES */
+.rules-list {
+  margin-top: 28px;
+  gap: 12px;
+}
+
+.rule-item {
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  transition: transform 180ms ease;
+}
+
+.rule-item:hover {
+  transform: translateX(8px);
+}
+
+.rule-item .rule-num {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 32px;
+  color: #c6ff00;
+  -webkit-text-stroke: 1px #0b0b0b;
+}
+
+.rule-item p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* CONTACT */
+.contact-box {
+  margin-top: 28px;
+  padding: 32px;
+  border-radius: 24px;
+  background: #ffffff;
+  gap: 20px;
+}
+
+.contact-box .contact-title {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.contact-row {
+  gap: 20px;
+}
+
+.contact-box .send-button {
+  height: 52px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.contact-box .send-button:hover {
+  background: #c6ff00;
+  color: #0b0b0b;
+  box-shadow: none;
+}
+
+.contact-box .send-button:hover .btn-arrow {
+  transform: translateX(6px);
+}
