@@ -1,13 +1,24 @@
 import { Box } from "@mui/material";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import { useSelector } from "react-redux";
+import { createSelector } from "@reduxjs/toolkit";
 import OrderCard from "./OrderCard";
-import { MockOrder } from "./mockOrders";
+import { retrieveFinishedOrders } from "./selector";
+import { Order } from "../../../lib/types/order";
 
-export default function FinishedOrders({ orders }: { orders: MockOrder[] }) {
+/** REDUX SLICE & SELECTOR **/
+const finishedOrdersRetriever = createSelector(
+  retrieveFinishedOrders,
+  (finishedOrders) => ({ finishedOrders })
+);
+
+export default function FinishedOrders() {
+  const { finishedOrders } = useSelector(finishedOrdersRetriever);
+
   return (
     <Box className="order-list">
-      {orders.length !== 0 ? (
-        orders.map((order) => (
+      {finishedOrders.length !== 0 ? (
+        finishedOrders.map((order: Order) => (
           <OrderCard
             key={order._id}
             order={order}

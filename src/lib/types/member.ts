@@ -31,3 +31,12 @@ export interface LoginInput {
   memberNick: string;
   memberPassword: string;
 }
+
+export interface MemberUpdateInput {
+  memberNick?: string;
+  memberPhone?: string;
+  memberPassword?: string;
+  memberAddress?: string;
+  memberDesc?: string;
+  memberImage?: string;
+}

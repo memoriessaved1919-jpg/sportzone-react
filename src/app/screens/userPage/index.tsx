@@ -1,21 +1,30 @@
+import { useEffect } from "react";
 import { Box, Container, Stack } from "@mui/material";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import TelegramIcon from "@mui/icons-material/Telegram";
+import { useHistory } from "react-router-dom";
 import Settings from "./Settings";
+import { useGlobals } from "../../hooks/useGlobals";
+import { serverApi } from "../../../lib/config";
 import "../../../css/userPage.css";
 
 export default function UserPage() {
-  // 18-bosqichda haqiqiy login qilgan foydalanuvchi bilan almashadi
-  const member = {
-    memberNick: "Martin",
-    memberType: "USER",
-    memberPhone: "010-1234-5678",
-    memberAddress: "Gangnam-gu, Seoul",
-    memberDesc: "Weekend footballer. Always hunting for new boots.",
-    memberImage: "/icons/default-user.svg",
-    memberPoints: 42,
-  };
+  const { authMember } = useGlobals();
+  const history = useHistory();
+
+  // login qilinmagan bo'lsa bu sahifaga kirib bo'lmaydi
+  useEffect(() => {
+    if (!authMember) history.push("/");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authMember]);
+
+  if (!authMember) return null;
+
+  const memberImage = authMember.memberImage
+    ? `${serverApi}/${authMember.memberImage}`
+    : "/icons/default-user.svg";
+  const memberSince = new Date(authMember.createdAt).getFullYear();
 
   return (
     <div className="user-page">
@@ -27,31 +36,25 @@ export default function UserPage() {
         <Stack className="user-container" direction="row">
           <Stack className="user-left">
             <Box className="box-title">Settings</Box>
-            <Settings
-              memberNick={member.memberNick}
-              memberPhone={member.memberPhone}
-              memberAddress={member.memberAddress}
-              memberDesc={member.memberDesc}
-              memberImage={member.memberImage}
-            />
+            <Settings />
           </Stack>
 
           <Stack className="user-right">
             <Box className="profile-card">
-              <img src={member.memberImage} alt={member.memberNick} />
-              <Box className="profile-nick">{member.memberNick}</Box>
-              <Box className="profile-type">{member.memberType}</Box>
+              <img src={memberImage} alt={authMember.memberNick} />
+              <Box className="profile-nick">{authMember.memberNick}</Box>
+              <Box className="profile-type">{authMember.memberType}</Box>
               <Box className="profile-desc">
-                {member.memberDesc ? member.memberDesc : "No description"}
+                {authMember.memberDesc ? authMember.memberDesc : "No description"}
               </Box>
               <Stack className="profile-stats" direction="row">
                 <Box>
-                  <b>{member.memberPoints}</b>
+                  <b>{authMember.memberPoints}</b>
                   <span>Points</span>
                 </Box>
                 <Box>
-                  <b>4</b>
-                  <span>Orders</span>
+                  <b>{memberSince}</b>
+                  <span>Member since</span>
                 </Box>
               </Stack>
               <Stack className="profile-sns" direction="row">

@@ -8,6 +8,8 @@ import RemoveIcon from "@mui/icons-material/Remove";
 import { Messages, serverApi } from "../../../lib/config";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
+import { useHistory } from "react-router-dom";
+import OrderService from "../../services/OrderService";
 import { CartItem } from "../../../lib/types/search";
 import "../../../css/basket.css";
 
@@ -24,7 +26,8 @@ interface BasketProps {
 
 export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
-  const { authMember } = useGlobals();
+  const { authMember, setOrderBuilder } = useGlobals();
+  const history = useHistory();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
@@ -44,13 +47,19 @@ export default function Basket(props: BasketProps) {
   const handleClose = () => {
     setAnchorEl(null);
   };
-  const proceedOrderHandler = () => {
+  const proceedOrderHandler = async () => {
     try {
       handleClose();
       if (!authMember) throw new Error(Messages.error2);
 
-      // 19-bosqichda (102–104-darslar) POST /order/create bilan ulanadi
-      console.log("Order:", cartItems);
+      const order = new OrderService();
+      await order.createOrder(cartItems);
+
+      onDeleteAll(); // buyurtma bazaga yozildi, savatni tozalaymiz
+
+      // REFRESH VIA CONTEXT: Orders sahifasi ro'yxatni qayta yuklaydi
+      setOrderBuilder(new Date());
+      history.push("/orders");
     } catch (err) {
       console.log(err);
       sweetErrorHandling(err).then();

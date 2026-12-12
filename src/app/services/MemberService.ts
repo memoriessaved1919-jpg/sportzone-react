@@ -1,6 +1,11 @@
 import axios from "axios";
 import { serverApi } from "../../lib/config";
-import { LoginInput, Member, MemberInput } from "../../lib/types/member";
+import {
+  LoginInput,
+  Member,
+  MemberInput,
+  MemberUpdateInput,
+} from "../../lib/types/member";
 
 class MemberService {
   private readonly path: string;
@@ -63,6 +68,48 @@ class MemberService {
       localStorage.removeItem("memberData");
     } catch (err) {
       console.log("Error, logout:", err);
+      throw err;
+    }
+  }
+
+  public async getMemberDetail(): Promise<Member> {
+    try {
+      const url = `${this.path}/member/detail`;
+      const result = await axios.get(url, { withCredentials: true });
+      console.log("getMemberDetail:", result);
+
+      const member: Member = result.data;
+      localStorage.setItem("memberData", JSON.stringify(member));
+
+      return member;
+    } catch (err) {
+      console.log("Error, getMemberDetail:", err);
+      throw err;
+    }
+  }
+
+  public async updateMember(input: MemberUpdateInput, image?: File): Promise<Member> {
+    try {
+      // rasm ham yuborilgani uchun JSON emas, multipart/form-data
+      const formData = new FormData();
+      Object.entries(input).forEach(([key, value]) => {
+        if (value) formData.append(key, value);
+      });
+      if (image) formData.append("memberImage", image);
+
+      const url = `${this.path}/member/update`;
+      const result = await axios.post(url, formData, {
+        withCredentials: true,
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      console.log("updateMember:", result);
+
+      const member: Member = result.data;
+      localStorage.setItem("memberData", JSON.stringify(member));
+
+      return member;
+    } catch (err) {
+      console.log("Error, updateMember:", err);
       throw err;
     }
   }
