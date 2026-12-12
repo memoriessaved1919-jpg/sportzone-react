@@ -5,7 +5,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
-import { serverApi } from "../../../lib/config";
+import { Messages, serverApi } from "../../../lib/config";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { useGlobals } from "../../hooks/useGlobals";
 import { CartItem } from "../../../lib/types/search";
 import "../../../css/basket.css";
 
@@ -22,6 +24,7 @@ interface BasketProps {
 
 export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
+  const { authMember } = useGlobals();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
@@ -42,9 +45,16 @@ export default function Basket(props: BasketProps) {
     setAnchorEl(null);
   };
   const proceedOrderHandler = () => {
-    // 19-bosqichda (102–104-darslar) POST /order/create bilan ulanadi
-    handleClose();
-    console.log("Order:", cartItems);
+    try {
+      handleClose();
+      if (!authMember) throw new Error(Messages.error2);
+
+      // 19-bosqichda (102–104-darslar) POST /order/create bilan ulanadi
+      console.log("Order:", cartItems);
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
   };
 
   return (

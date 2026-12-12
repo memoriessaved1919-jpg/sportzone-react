@@ -10,19 +10,6 @@
   gap: 24px;
 }
 
-.page-title {
-  font-family: "Anton", Impact, sans-serif;
-  font-size: 64px;
-  line-height: 1;
-  text-transform: uppercase;
-  color: #0b0b0b;
-}
-
-.page-title span {
-  -webkit-text-stroke: 2px #0b0b0b;
-  color: transparent;
-}
-
 .search-box {
   width: 340px;
   height: 52px;

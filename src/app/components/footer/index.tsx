@@ -4,9 +4,10 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import TelegramIcon from "@mui/icons-material/Telegram";
 import { Link } from "react-router-dom";
+import { useGlobals } from "../../hooks/useGlobals";
 
 export default function Footer() {
-  const authMember = null; // 18-bosqichda haqiqiy login holati bilan almashadi
+  const { authMember } = useGlobals();
 
   return (
     <div className="footer">

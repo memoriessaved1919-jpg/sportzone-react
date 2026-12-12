@@ -1,7 +1,11 @@
-import { Box, Button, Container, Stack } from "@mui/material";
+import { MouseEvent } from "react";
+import { Box, Button, Container, ListItemIcon, Menu, MenuItem, Stack } from "@mui/material";
+import LogoutIcon from "@mui/icons-material/Logout";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
 import { CartItem } from "../../../lib/types/search";
+import { useGlobals } from "../../hooks/useGlobals";
+import { serverApi } from "../../../lib/config";
 
 const tickerItems = [
   "Football",
@@ -18,11 +22,29 @@ interface HomeNavbarProps {
   onRemove: (item: CartItem) => void;
   onDelete: (item: CartItem) => void;
   onDeleteAll: () => void;
+  setSignupOpen: (isOpen: boolean) => void;
+  setLoginOpen: (isOpen: boolean) => void;
+  anchorEl: HTMLElement | null;
+  handleLogoutClick: (e: MouseEvent<HTMLElement>) => void;
+  handleCloseLogout: () => void;
+  handleLogoutRequest: () => void;
 }
 
 export default function HomeNavbar(props: HomeNavbarProps) {
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
-  const authMember = null; // 18-bosqichda haqiqiy login holati bilan almashadi
+  const {
+    cartItems,
+    onAdd,
+    onRemove,
+    onDelete,
+    onDeleteAll,
+    setSignupOpen,
+    setLoginOpen,
+    anchorEl,
+    handleLogoutClick,
+    handleCloseLogout,
+    handleLogoutRequest,
+  } = props;
+  const { authMember } = useGlobals();
 
   return (
     <div className="home-navbar">
@@ -80,13 +102,48 @@ export default function HomeNavbar(props: HomeNavbarProps) {
 
             {!authMember ? (
               <Box>
-                <Button variant="contained" className="login-button">
+                <Button
+                  variant="contained"
+                  className="login-button"
+                  onClick={() => setLoginOpen(true)}
+                >
                   Login
                 </Button>
               </Box>
             ) : (
-              <img className="user-avatar" src="/icons/default-user.svg" alt="user" />
+              <img
+                className="user-avatar"
+                src={
+                  authMember.memberImage
+                    ? `${serverApi}/${authMember.memberImage}`
+                    : "/icons/default-user.svg"
+                }
+                alt={authMember.memberNick}
+                onClick={handleLogoutClick}
+              />
             )}
+
+            <Menu
+              anchorEl={anchorEl}
+              id="member-menu"
+              open={Boolean(anchorEl)}
+              onClose={handleCloseLogout}
+              onClick={handleCloseLogout}
+              PaperProps={{ elevation: 0, className: "member-menu-paper" }}
+              transformOrigin={{ horizontal: "right", vertical: "top" }}
+              anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+            >
+              <Box className="member-menu-head">
+                <b>{authMember?.memberNick}</b>
+                <span>{authMember?.memberPoints ?? 0} points</span>
+              </Box>
+              <MenuItem onClick={handleLogoutRequest}>
+                <ListItemIcon>
+                  <LogoutIcon fontSize="small" />
+                </ListItemIcon>
+                Logout
+              </MenuItem>
+            </Menu>
           </Stack>
         </Stack>
 
@@ -107,7 +164,11 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 </Button>
               </NavLink>
               {!authMember ? (
-                <Button variant="outlined" className="shop-button">
+                <Button
+                  variant="outlined"
+                  className="shop-button"
+                  onClick={() => setSignupOpen(true)}
+                >
                   SIGN UP
                 </Button>
               ) : null}
