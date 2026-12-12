@@ -8,7 +8,7 @@ import ProductCard from "../../components/productCard";
 import { ProductCollection } from "../../../lib/enums/product.enum";
 import { Product, ProductInquiry } from "../../../lib/types/product";
 import { CartItem } from "../../../lib/types/search";
-import { serverApi } from "../../../lib/config";
+import { getSalePrice, serverApi } from "../../../lib/config";
 import ProductService from "../../services/ProductService";
 import { setProducts } from "./slice";
 import { retrieveProducts } from "./selector";
@@ -187,6 +187,7 @@ export default function Products(props: ProductsProps) {
                 key={product._id}
                 name={product.productName}
                 price={product.productPrice}
+                discount={product.productDiscount}
                 image={`${serverApi}/${product.productImages[0]}`}
                 collection={product.productCollection}
                 size={product.productSize}
@@ -197,7 +198,10 @@ export default function Products(props: ProductsProps) {
                     _id: product._id,
                     quantity: 1,
                     name: product.productName,
-                    price: product.productPrice,
+                    price: getSalePrice(
+                      product.productPrice,
+                      product.productDiscount
+                    ),
                     image: product.productImages[0],
                   })
                 }

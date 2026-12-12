@@ -7,7 +7,12 @@ import PopularProducts from "./PopularProducts";
 import NewProducts from "./NewProducts";
 import Advertisement from "./Advertisement";
 import ActiveUsers from "./ActiveUsers";
-import { setNewProducts, setPopularProducts, setTopUsers } from "./slice";
+import {
+  setDealProduct,
+  setNewProducts,
+  setPopularProducts,
+  setTopUsers,
+} from "./slice";
 import { Product } from "../../../lib/types/product";
 import { Member } from "../../../lib/types/member";
 import ProductService from "../../services/ProductService";
@@ -20,17 +25,18 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setPopularProducts: (data: Product[]) => dispatch(setPopularProducts(data)),
   setNewProducts: (data: Product[]) => dispatch(setNewProducts(data)),
   setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
+  setDealProduct: (data: Product | null) => dispatch(setDealProduct(data)),
 });
 
 interface HomePageProps {
   onAdd: (item: CartItem) => void;
+  setLoginOpen: (isOpen: boolean) => void;
 }
 
 export default function HomePage(props: HomePageProps) {
-  const { onAdd } = props;
-  const { setPopularProducts, setNewProducts, setTopUsers } = actionDispatch(
-    useDispatch()
-  );
+  const { onAdd, setLoginOpen } = props;
+  const { setPopularProducts, setNewProducts, setTopUsers, setDealProduct } =
+    actionDispatch(useDispatch());
 
   useEffect(() => {
     // Backend server data fetch => Data
@@ -44,6 +50,12 @@ export default function HomePage(props: HomePageProps) {
     product
       .getProducts({ page: 1, limit: 4, order: "createdAt" })
       .then((data) => setNewProducts(data))
+      .catch((err) => console.log(err));
+
+    // Aksiya banneri: eng katta chegirmali mahsulot
+    product
+      .getProducts({ page: 1, limit: 1, order: "productDiscount" })
+      .then((data) => setDealProduct(data[0]?.productDiscount ? data[0] : null))
       .catch((err) => console.log(err));
 
     const member = new MemberService();
@@ -62,7 +74,7 @@ export default function HomePage(props: HomePageProps) {
       <ShopBySport />
       <PopularProducts onAdd={onAdd} />
       <NewProducts onAdd={onAdd} />
-      <Advertisement />
+      <Advertisement setLoginOpen={setLoginOpen} />
       <ActiveUsers />
     </div>
   );

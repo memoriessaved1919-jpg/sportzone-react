@@ -377,3 +377,24 @@
     transition: none;
   }
 }
+
+.info .info-price {
+  align-items: baseline;
+  gap: 12px;
+}
+
+.info .info-price .old-price {
+  font-size: 20px;
+  font-weight: 500;
+  color: #9a9a9a;
+}
+
+.info .info-price .sale-chip {
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ff4d2e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}

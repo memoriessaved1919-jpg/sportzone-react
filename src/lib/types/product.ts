@@ -14,6 +14,7 @@ export interface Product {
   productBrand?: string;
   productPrice: number;
   productLeftCount: number;
+  productDiscount: number;
   productSize: ProductSize;
   productDesc?: string;
   productImages: string[];

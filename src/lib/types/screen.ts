@@ -14,6 +14,7 @@ export interface HomePageState {
   popularProducts: Product[];
   newProducts: Product[];
   topUsers: Member[];
+  dealProduct: Product | null;
 }
 
 /** PRODUCTS PAGE **/

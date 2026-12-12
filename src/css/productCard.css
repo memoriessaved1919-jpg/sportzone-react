@@ -126,3 +126,15 @@
   font-weight: 600;
   background: #f1f1ee;
 }
+
+.product-card .product-badge.sale {
+  background: #ff4d2e;
+  color: #ffffff;
+}
+
+.product-card .old-price {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #9a9a9a;
+}

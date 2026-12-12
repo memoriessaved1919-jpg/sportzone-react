@@ -416,3 +416,12 @@
 .active-users-frame .no-data {
   color: rgba(255, 255, 255, 0.6);
 }
+
+.ads-box .ads-desc s {
+  margin-left: 4px;
+  color: rgba(11, 11, 11, 0.45);
+}
+
+.ads-box .ads-img {
+  cursor: pointer;
+}

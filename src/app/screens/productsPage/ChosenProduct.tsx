@@ -10,7 +10,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { Product } from "../../../lib/types/product";
 import { CartItem } from "../../../lib/types/search";
-import { serverApi } from "../../../lib/config";
+import { getSalePrice, Messages, serverApi } from "../../../lib/config";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { useGlobals } from "../../hooks/useGlobals";
 import ProductService from "../../services/ProductService";
 import { setChosenProduct } from "./slice";
 import { retrieveChosenProduct } from "./selector";
@@ -36,6 +38,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const { productId } = useParams<{ productId: string }>();
   const { setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
+  const { authMember } = useGlobals();
 
   const [activeImage, setActiveImage] = useState<number>(0);
   const [quantity, setQuantity] = useState<number>(1);
@@ -76,12 +79,23 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const increaseHandler = () =>
     setQuantity((prev) => Math.min(chosenProduct.productLeftCount, prev + 1));
 
+  const onSale = chosenProduct.productDiscount > 0;
+  const salePrice = getSalePrice(
+    chosenProduct.productPrice,
+    chosenProduct.productDiscount
+  );
+
   const addToBasketHandler = () => {
+    // Chegirmali mahsulot faqat login qilgan a'zolar uchun
+    if (onSale && !authMember) {
+      sweetErrorHandling(new Error(Messages.error2)).then();
+      return;
+    }
     onAdd({
       _id: chosenProduct._id,
       quantity,
       name: chosenProduct.productName,
-      price: chosenProduct.productPrice,
+      price: salePrice,
       image: chosenProduct.productImages[0],
     });
   };
@@ -132,9 +146,17 @@ export default function ChosenProduct(props: ChosenProductProps) {
               <Box className="info-brand">{chosenProduct.productBrand}</Box>
             ) : null}
             <Box className="info-name">{chosenProduct.productName}</Box>
-            <Box className="info-price">
-              ₩{chosenProduct.productPrice.toLocaleString()}
-            </Box>
+            <Stack className="info-price" direction="row">
+              ₩{salePrice.toLocaleString()}
+              {onSale ? (
+                <>
+                  <s className="old-price">
+                    ₩{chosenProduct.productPrice.toLocaleString()}
+                  </s>
+                  <span className="sale-chip">-{chosenProduct.productDiscount}%</span>
+                </>
+              ) : null}
+            </Stack>
 
             <Box className="info-desc">
               {chosenProduct.productDesc ? chosenProduct.productDesc : "No description"}

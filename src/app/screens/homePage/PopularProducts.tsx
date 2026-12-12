@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
 import ProductCard from "../../components/productCard";
 import { retrievePopularProducts } from "./selector";
-import { serverApi } from "../../../lib/config";
+import { getSalePrice, serverApi } from "../../../lib/config";
 import { Product } from "../../../lib/types/product";
 import { CartItem } from "../../../lib/types/search";
 
@@ -43,6 +43,7 @@ export default function PopularProducts(props: PopularProductsProps) {
                 key={product._id}
                 name={product.productName}
                 price={product.productPrice}
+                discount={product.productDiscount}
                 image={`${serverApi}/${product.productImages[0]}`}
                 collection={product.productCollection}
                 views={product.productViews}
@@ -53,7 +54,10 @@ export default function PopularProducts(props: PopularProductsProps) {
                     _id: product._id,
                     quantity: 1,
                     name: product.productName,
-                    price: product.productPrice,
+                    price: getSalePrice(
+                      product.productPrice,
+                      product.productDiscount
+                    ),
                     image: product.productImages[0],
                   })
                 }
