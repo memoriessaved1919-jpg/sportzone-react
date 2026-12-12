@@ -1,7 +1,7 @@
 import { ChangeEvent, KeyboardEvent, useEffect, useState } from "react";
 import { Box, Button, Container, Pagination, Stack } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-import { useHistory } from "react-router-dom";
+import { useHistory, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import ProductCard from "../../components/productCard";
@@ -40,6 +40,14 @@ const sortOptions: Array<{ value: SortOrder; label: string }> = [
   { value: "productViews", label: "Views" },
 ];
 
+// URL'dagi ?collection=FOOTBALL qiymatini o'qiydi (noto'g'ri bo'lsa — hammasi)
+const readCollection = (search: string): ProductCollection | undefined => {
+  const value = new URLSearchParams(search).get("collection");
+  return Object.values(ProductCollection).includes(value as ProductCollection)
+    ? (value as ProductCollection)
+    : undefined;
+};
+
 interface ProductsProps {
   onAdd: (item: CartItem) => void;
 }
@@ -49,12 +57,14 @@ export default function Products(props: ProductsProps) {
   const { setProducts } = actionDispatch(useDispatch());
   const { products } = useSelector(productsRetriever);
   const history = useHistory();
+  const location = useLocation();
 
   const [productSearch, setProductSearch] = useState<ProductInquiry>({
     page: 1,
     limit: LIMIT,
     order: "createdAt",
     search: "",
+    productCollection: readCollection(location.search),
   });
   const [searchText, setSearchText] = useState<string>("");
 
@@ -68,6 +78,15 @@ export default function Products(props: ProductsProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productSearch]);
 
+  // URL'dagi kolleksiya o'zgarsa (Shop by sport, Orqaga tugmasi) — filtrni yangilaymiz
+  useEffect(() => {
+    const collection = readCollection(location.search);
+    if (collection !== productSearch.productCollection) {
+      setProductSearch({ ...productSearch, page: 1, productCollection: collection });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search]);
+
   // qidiruv maydoni tozalansa, filtr ham olib tashlanadi
   useEffect(() => {
     if (searchText === "" && productSearch.search) {
@@ -78,11 +97,8 @@ export default function Products(props: ProductsProps) {
 
   /** HANDLERS **/
   const searchCollectionHandler = (value: ProductCollection | "ALL") => {
-    setProductSearch({
-      ...productSearch,
-      page: 1,
-      productCollection: value === "ALL" ? undefined : value,
-    });
+    // filtr URL'ga yoziladi: sahifani ulashish va Orqaga tugmasi ham ishlaydi
+    history.push(value === "ALL" ? "/products" : `/products?collection=${value}`);
   };
 
   const searchOrderHandler = (order: SortOrder) => {

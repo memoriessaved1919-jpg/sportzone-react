@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import { Box, Button, Stack } from "@mui/material";
 import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -25,6 +25,22 @@ export default function Settings() {
     memberAddress: authMember?.memberAddress ?? "",
     memberDesc: authMember?.memberDesc ?? "",
   });
+
+  // authMember backend'dan yangilanib kelsa, formani ham yangilaymiz
+  useEffect(() => {
+    if (!authMember) return;
+    setMemberUpdateInput({
+      memberNick: authMember.memberNick ?? "",
+      memberPhone: authMember.memberPhone ?? "",
+      memberAddress: authMember.memberAddress ?? "",
+      memberDesc: authMember.memberDesc ?? "",
+    });
+    setMemberImage(
+      authMember.memberImage
+        ? `${serverApi}/${authMember.memberImage}`
+        : "/icons/default-user.svg"
+    );
+  }, [authMember]);
 
   /** HANDLERS **/
   const inputHandler = (
