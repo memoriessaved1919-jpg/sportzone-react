@@ -23,13 +23,10 @@ export default function Advertisement(props: AdvertisementProps) {
   const { dealProduct } = useSelector(dealProductRetriever);
   const history = useHistory();
 
-  // Chegirmali mahsulot yo'q bo'lsa banner ko'rsatilmaydi
-  if (!dealProduct) return null;
-
-  const salePrice = getSalePrice(
-    dealProduct.productPrice,
-    dealProduct.productDiscount
-  );
+  // Banner doim turadi. Chegirmali mahsulot bo'lsa, uning ma'lumoti chiqadi
+  const salePrice = dealProduct
+    ? getSalePrice(dealProduct.productPrice, dealProduct.productDiscount)
+    : 0;
 
   /** HANDLERS **/
   const dealHandler = async () => {
@@ -39,7 +36,7 @@ export default function Advertisement(props: AdvertisementProps) {
       setLoginOpen(true);
       return;
     }
-    history.push(`/products/${dealProduct._id}`);
+    history.push(dealProduct ? `/products/${dealProduct._id}` : "/products");
   };
 
   return (
@@ -51,13 +48,19 @@ export default function Advertisement(props: AdvertisementProps) {
             <Box className="ads-title">
               Winter
               <br />
-              training <span>-{dealProduct.productDiscount}%</span>
+              training <span>-{dealProduct ? dealProduct.productDiscount : 30}%</span>
             </Box>
             <Box className="ads-desc">
-              {dealProduct.productName}: now{" "}
-              <b>₩{salePrice.toLocaleString()}</b>{" "}
-              <s>₩{dealProduct.productPrice.toLocaleString()}</s>. Log in and
-              grab it before it is gone.
+              {dealProduct ? (
+                <>
+                  {dealProduct.productName}: now{" "}
+                  <b>₩{salePrice.toLocaleString()}</b>{" "}
+                  <s>₩{dealProduct.productPrice.toLocaleString()}</s>. Log in and
+                  grab it before it is gone.
+                </>
+              ) : (
+                "Fitness equipment and training wear on sale. Stay in shape all season long."
+              )}
             </Box>
             <Button
               variant="contained"
@@ -69,8 +72,12 @@ export default function Advertisement(props: AdvertisementProps) {
           </Stack>
           <Box className="ads-img" onClick={dealHandler}>
             <img
-              src={`${serverApi}/${dealProduct.productImages[0]}`}
-              alt={dealProduct.productName}
+              src={
+                dealProduct
+                  ? `${serverApi}/${dealProduct.productImages[0]}`
+                  : "/img/products/dumbbell-plates.jpg"
+              }
+              alt={dealProduct ? dealProduct.productName : "Dumbbell"}
             />
           </Box>
           <Box className="ads-big-txt">SALE</Box>

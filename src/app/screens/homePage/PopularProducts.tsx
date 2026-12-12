@@ -29,7 +29,7 @@ export default function PopularProducts(props: PopularProductsProps) {
       <Container>
         <Stack className="section-head" direction="row">
           <Box className="section-title">
-            Popular <span>gear</span>
+            Top <span>picks</span>
           </Box>
           <NavLink to="/products" className="section-link">
             View all <ArrowOutwardIcon sx={{ fontSize: 18 }} />
@@ -65,7 +65,7 @@ export default function PopularProducts(props: PopularProductsProps) {
             ))}
           </Box>
         ) : (
-          <Box className="no-data">Popular products are not available!</Box>
+          <Box className="no-data">Top picks are not available!</Box>
         )}
       </Container>
     </div>
