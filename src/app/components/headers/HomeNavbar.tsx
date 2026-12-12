@@ -1,6 +1,7 @@
-import { Badge, Box, Button, Container, IconButton, Stack } from "@mui/material";
-import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
+import Basket from "./Basket";
+import { CartItem } from "../../../lib/types/search";
 
 const tickerItems = [
   "Football",
@@ -11,7 +12,16 @@ const tickerItems = [
   "New season 2026",
 ];
 
-export default function HomeNavbar() {
+interface HomeNavbarProps {
+  cartItems: CartItem[];
+  onAdd: (item: CartItem) => void;
+  onRemove: (item: CartItem) => void;
+  onDelete: (item: CartItem) => void;
+  onDeleteAll: () => void;
+}
+
+export default function HomeNavbar(props: HomeNavbarProps) {
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
   const authMember = null; // 18-bosqichda haqiqiy login holati bilan almashadi
 
   return (
@@ -60,12 +70,13 @@ export default function HomeNavbar() {
               </NavLink>
             </Box>
 
-            {/* SAVAT: 17-bosqichda Basket komponenti bilan almashadi */}
-            <IconButton aria-label="cart" className="cart-button">
-              <Badge badgeContent={0} color="primary" showZero>
-                <ShoppingCartOutlinedIcon sx={{ color: "#ffffff" }} />
-              </Badge>
-            </IconButton>
+            <Basket
+              cartItems={cartItems}
+              onAdd={onAdd}
+              onRemove={onRemove}
+              onDelete={onDelete}
+              onDeleteAll={onDeleteAll}
+            />
 
             {!authMember ? (
               <Box>

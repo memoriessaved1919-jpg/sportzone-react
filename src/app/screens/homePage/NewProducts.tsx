@@ -7,6 +7,7 @@ import ProductCard from "../../components/productCard";
 import { retrieveNewProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { Product } from "../../../lib/types/product";
+import { CartItem } from "../../../lib/types/search";
 
 /** REDUX SLICE & SELECTOR **/
 const newProductsRetriever = createSelector(
@@ -14,7 +15,12 @@ const newProductsRetriever = createSelector(
   (newProducts) => ({ newProducts })
 );
 
-export default function NewProducts() {
+interface NewProductsProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function NewProducts(props: NewProductsProps) {
+  const { onAdd } = props;
   const history = useHistory();
   const { newProducts } = useSelector(newProductsRetriever);
 
@@ -42,6 +48,15 @@ export default function NewProducts() {
                 size={product.productSize}
                 badge="NEW"
                 onClick={() => history.push(`/products/${product._id}`)}
+                onAddToCart={() =>
+                  onAdd({
+                    _id: product._id,
+                    quantity: 1,
+                    name: product.productName,
+                    price: product.productPrice,
+                    image: product.productImages[0],
+                  })
+                }
               />
             ))}
           </Box>

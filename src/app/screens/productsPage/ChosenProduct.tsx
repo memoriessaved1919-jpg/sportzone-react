@@ -6,24 +6,59 @@ import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import { NavLink, useParams } from "react-router-dom";
-import { mockProducts } from "./mockProducts";
+import { useDispatch, useSelector } from "react-redux";
+import { createSelector, Dispatch } from "@reduxjs/toolkit";
+import { Product } from "../../../lib/types/product";
+import { CartItem } from "../../../lib/types/search";
+import { serverApi } from "../../../lib/config";
+import ProductService from "../../services/ProductService";
+import { setChosenProduct } from "./slice";
+import { retrieveChosenProduct } from "./selector";
 
 const FREE_DELIVERY_FROM = 50000;
 
-export default function ChosenProduct() {
+/** REDUX SLICE & SELECTOR **/
+const actionDispatch = (dispatch: Dispatch) => ({
+  setChosenProduct: (data: Product | null) => dispatch(setChosenProduct(data)),
+});
+
+const chosenProductRetriever = createSelector(
+  retrieveChosenProduct,
+  (chosenProduct) => ({ chosenProduct })
+);
+
+interface ChosenProductProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function ChosenProduct(props: ChosenProductProps) {
+  const { onAdd } = props;
   const { productId } = useParams<{ productId: string }>();
-  const product = mockProducts.find((item) => item._id === productId);
+  const { setChosenProduct } = actionDispatch(useDispatch());
+  const { chosenProduct } = useSelector(chosenProductRetriever);
 
   const [activeImage, setActiveImage] = useState<number>(0);
   const [quantity, setQuantity] = useState<number>(1);
+  const [notFound, setNotFound] = useState<boolean>(false);
 
-  // boshqa mahsulotga o'tilganda rasm va sonni boshlang'ich holatga qaytaramiz
   useEffect(() => {
+    setChosenProduct(null); // oldingi mahsulot bir lahza ko'rinib qolmasin
     setActiveImage(0);
     setQuantity(1);
+    setNotFound(false);
+
+    const product = new ProductService();
+    product
+      .getProduct(productId)
+      .then((data) => setChosenProduct(data))
+      .catch((err) => {
+        console.log(err);
+        setNotFound(true);
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productId]);
 
-  if (!product) {
+  if (notFound) {
     return (
       <Container className="chosen-product">
         <Box className="no-data">Product not found!</Box>
@@ -34,10 +69,22 @@ export default function ChosenProduct() {
     );
   }
 
+  if (!chosenProduct) return <Box className="chosen-product" />;
+
   /** HANDLERS **/
   const decreaseHandler = () => setQuantity((prev) => Math.max(1, prev - 1));
   const increaseHandler = () =>
-    setQuantity((prev) => Math.min(product.productLeftCount, prev + 1));
+    setQuantity((prev) => Math.min(chosenProduct.productLeftCount, prev + 1));
+
+  const addToBasketHandler = () => {
+    onAdd({
+      _id: chosenProduct._id,
+      quantity,
+      name: chosenProduct.productName,
+      price: chosenProduct.productPrice,
+      image: chosenProduct.productImages[0],
+    });
+  };
 
   return (
     <div className="chosen-product">
@@ -49,18 +96,21 @@ export default function ChosenProduct() {
         <Stack className="chosen-wrap" direction="row">
           <Stack className="gallery">
             <Box className="main-image">
-              <img src={product.productImages[activeImage]} alt={product.productName} />
+              <img
+                src={`${serverApi}/${chosenProduct.productImages[activeImage]}`}
+                alt={chosenProduct.productName}
+              />
             </Box>
-            {product.productImages.length > 1 ? (
+            {chosenProduct.productImages.length > 1 ? (
               <Stack className="thumbs" direction="row">
-                {product.productImages.map((image, index) => (
+                {chosenProduct.productImages.map((image, index) => (
                   <button
                     key={image}
                     className={`thumb ${activeImage === index ? "active" : ""}`}
                     onClick={() => setActiveImage(index)}
                     aria-label={`Image ${index + 1}`}
                   >
-                    <img src={image} alt="" />
+                    <img src={`${serverApi}/${image}`} alt="" />
                   </button>
                 ))}
               </Stack>
@@ -70,31 +120,36 @@ export default function ChosenProduct() {
           <Stack className="info">
             <Stack className="info-top" direction="row">
               <span className="info-collection">
-                {product.productCollection} · {product.productType}
+                {chosenProduct.productCollection} · {chosenProduct.productType}
               </span>
               <span className="info-views">
-                <VisibilityOutlinedIcon sx={{ fontSize: 18 }} /> {product.productViews}
+                <VisibilityOutlinedIcon sx={{ fontSize: 18 }} />{" "}
+                {chosenProduct.productViews}
               </span>
             </Stack>
 
-            <Box className="info-brand">{product.productBrand}</Box>
-            <Box className="info-name">{product.productName}</Box>
-            <Box className="info-price">₩{product.productPrice.toLocaleString()}</Box>
+            {chosenProduct.productBrand ? (
+              <Box className="info-brand">{chosenProduct.productBrand}</Box>
+            ) : null}
+            <Box className="info-name">{chosenProduct.productName}</Box>
+            <Box className="info-price">
+              ₩{chosenProduct.productPrice.toLocaleString()}
+            </Box>
 
             <Box className="info-desc">
-              {product.productDesc ? product.productDesc : "No description"}
+              {chosenProduct.productDesc ? chosenProduct.productDesc : "No description"}
             </Box>
 
             <Stack className="info-row" direction="row">
               <span className="info-label">Size</span>
-              <Chip className="info-size" label={product.productSize} />
+              <Chip className="info-size" label={chosenProduct.productSize} />
             </Stack>
 
             <Stack className="info-row" direction="row">
               <span className="info-label">Stock</span>
-              <span className={product.productLeftCount > 0 ? "in-stock" : "out-stock"}>
-                {product.productLeftCount > 0
-                  ? `${product.productLeftCount} left`
+              <span className={chosenProduct.productLeftCount > 0 ? "in-stock" : "out-stock"}>
+                {chosenProduct.productLeftCount > 0
+                  ? `${chosenProduct.productLeftCount} left`
                   : "Sold out"}
               </span>
             </Stack>
@@ -110,11 +165,11 @@ export default function ChosenProduct() {
                 </button>
               </Stack>
 
-              {/* 17-bosqichda savatga qo'shish logikasi ulanadi */}
               <Button
                 variant="contained"
                 className="add-basket-button"
-                disabled={product.productLeftCount === 0}
+                disabled={chosenProduct.productLeftCount === 0}
+                onClick={addToBasketHandler}
               >
                 Add to basket <span className="btn-arrow">→</span>
               </Button>

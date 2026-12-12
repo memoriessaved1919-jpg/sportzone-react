@@ -1,10 +1,26 @@
-import { ChangeEvent, useMemo, useState } from "react";
+import { ChangeEvent, KeyboardEvent, useEffect, useState } from "react";
 import { Box, Button, Container, Pagination, Stack } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import { useHistory } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import ProductCard from "../../components/productCard";
 import { ProductCollection } from "../../../lib/enums/product.enum";
-import { mockProducts } from "./mockProducts";
+import { Product, ProductInquiry } from "../../../lib/types/product";
+import { CartItem } from "../../../lib/types/search";
+import { serverApi } from "../../../lib/config";
+import ProductService from "../../services/ProductService";
+import { setProducts } from "./slice";
+import { retrieveProducts } from "./selector";
+
+/** REDUX SLICE & SELECTOR **/
+const actionDispatch = (dispatch: Dispatch) => ({
+  setProducts: (data: Product[]) => dispatch(setProducts(data)),
+});
+
+const productsRetriever = createSelector(retrieveProducts, (products) => ({
+  products,
+}));
 
 type SortOrder = "createdAt" | "productPrice" | "productViews";
 
@@ -24,56 +40,79 @@ const sortOptions: Array<{ value: SortOrder; label: string }> = [
   { value: "productViews", label: "Views" },
 ];
 
-export default function Products() {
+interface ProductsProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function Products(props: ProductsProps) {
+  const { onAdd } = props;
+  const { setProducts } = actionDispatch(useDispatch());
+  const { products } = useSelector(productsRetriever);
   const history = useHistory();
-  const [collection, setCollection] = useState<ProductCollection | "ALL">("ALL");
-  const [order, setOrder] = useState<SortOrder>("createdAt");
+
+  const [productSearch, setProductSearch] = useState<ProductInquiry>({
+    page: 1,
+    limit: LIMIT,
+    order: "createdAt",
+    search: "",
+  });
   const [searchText, setSearchText] = useState<string>("");
-  const [page, setPage] = useState<number>(1);
 
-  /**
-   * Hozircha filtrlash brauzerda bajariladi.
-   * 17-bosqichda bu ishni backend qiladi: ?order=...&page=...&limit=...&productCollection=...&search=...
-   */
-  const filtered = useMemo(() => {
-    const search = searchText.trim().toLowerCase();
-    return mockProducts
-      .filter((p) => collection === "ALL" || p.productCollection === collection)
-      .filter((p) => !search || p.productName.toLowerCase().includes(search))
-      .sort((a, b) => {
-        if (order === "productPrice") return a.productPrice - b.productPrice;
-        if (order === "productViews") return b.productViews - a.productViews;
-        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-      });
-  }, [collection, order, searchText]);
+  // productSearch o'zgargan zahoti backend'dan yangi ro'yxat olinadi
+  useEffect(() => {
+    const product = new ProductService();
+    product
+      .getProducts(productSearch)
+      .then((data) => setProducts(data))
+      .catch((err) => console.log(err));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productSearch]);
 
-  const pageCount = Math.max(1, Math.ceil(filtered.length / LIMIT));
-  const pageItems = filtered.slice((page - 1) * LIMIT, page * LIMIT);
+  // qidiruv maydoni tozalansa, filtr ham olib tashlanadi
+  useEffect(() => {
+    if (searchText === "" && productSearch.search) {
+      setProductSearch({ ...productSearch, search: "", page: 1 });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchText]);
 
   /** HANDLERS **/
-  const searchHandler = (e: ChangeEvent<HTMLInputElement>) => {
-    setSearchText(e.target.value);
-    setPage(1);
+  const searchCollectionHandler = (value: ProductCollection | "ALL") => {
+    setProductSearch({
+      ...productSearch,
+      page: 1,
+      productCollection: value === "ALL" ? undefined : value,
+    });
   };
 
-  const collectionHandler = (value: ProductCollection | "ALL") => {
-    setCollection(value);
-    setPage(1);
+  const searchOrderHandler = (order: SortOrder) => {
+    setProductSearch({ ...productSearch, page: 1, order });
   };
 
-  const orderHandler = (value: SortOrder) => {
-    setOrder(value);
-    setPage(1);
+  const searchProductHandler = () => {
+    setProductSearch({ ...productSearch, page: 1, search: searchText.trim() });
+  };
+
+  const searchKeyHandler = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") searchProductHandler();
   };
 
   const paginationHandler = (e: ChangeEvent<unknown>, value: number) => {
-    setPage(value);
+    setProductSearch({ ...productSearch, page: value });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const chooseProductHandler = (id: string) => {
     history.push(`/products/${id}`);
   };
+
+  const activeCollection = productSearch.productCollection ?? "ALL";
+
+  // backend jami sonni qaytarmaydi: sahifa to'la kelsa, keyingi sahifa ham bo'lishi mumkin
+  const pageCount =
+    products.length === productSearch.limit
+      ? productSearch.page + 1
+      : productSearch.page;
 
   return (
     <div className="products">
@@ -83,13 +122,16 @@ export default function Products() {
             All <span>gear</span>
           </Box>
           <Box className="search-box">
-            <SearchIcon />
             <input
               type="search"
               placeholder="Search products"
               value={searchText}
-              onChange={searchHandler}
+              onChange={(e) => setSearchText(e.target.value)}
+              onKeyDown={searchKeyHandler}
             />
+            <button className="search-button" onClick={searchProductHandler} aria-label="Search">
+              <SearchIcon />
+            </button>
           </Box>
         </Stack>
 
@@ -98,8 +140,8 @@ export default function Products() {
             {collections.map((item) => (
               <button
                 key={item}
-                className={`filter-chip ${collection === item ? "active" : ""}`}
-                onClick={() => collectionHandler(item)}
+                className={`filter-chip ${activeCollection === item ? "active" : ""}`}
+                onClick={() => searchCollectionHandler(item)}
               >
                 {item}
               </button>
@@ -111,8 +153,8 @@ export default function Products() {
             {sortOptions.map((item) => (
               <Button
                 key={item.value}
-                className={`sort-button ${order === item.value ? "active" : ""}`}
-                onClick={() => orderHandler(item.value)}
+                className={`sort-button ${productSearch.order === item.value ? "active" : ""}`}
+                onClick={() => searchOrderHandler(item.value)}
               >
                 {item.label}
               </Button>
@@ -120,20 +162,29 @@ export default function Products() {
           </Stack>
         </Stack>
 
-        <Box className="result-count">{filtered.length} products</Box>
+        <Box className="result-count">Page {productSearch.page}</Box>
 
-        {pageItems.length !== 0 ? (
+        {products.length !== 0 ? (
           <Box className="product-grid">
-            {pageItems.map((product) => (
+            {products.map((product: Product) => (
               <ProductCard
                 key={product._id}
                 name={product.productName}
                 price={product.productPrice}
-                image={product.productImages[0]}
+                image={`${serverApi}/${product.productImages[0]}`}
                 collection={product.productCollection}
                 size={product.productSize}
                 views={product.productViews}
                 onClick={() => chooseProductHandler(product._id)}
+                onAddToCart={() =>
+                  onAdd({
+                    _id: product._id,
+                    quantity: 1,
+                    name: product.productName,
+                    price: product.productPrice,
+                    image: product.productImages[0],
+                  })
+                }
               />
             ))}
           </Box>
@@ -145,7 +196,7 @@ export default function Products() {
           <Stack className="pagination-box">
             <Pagination
               count={pageCount}
-              page={page}
+              page={productSearch.page}
               onChange={paginationHandler}
               shape="rounded"
               size="large"

@@ -12,6 +12,7 @@ import { Product } from "../../../lib/types/product";
 import { Member } from "../../../lib/types/member";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
+import { CartItem } from "../../../lib/types/search";
 import "../../../css/home.css";
 
 /** REDUX SLICE & SELECTOR **/
@@ -21,7 +22,12 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
 });
 
-export default function HomePage() {
+interface HomePageProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function HomePage(props: HomePageProps) {
+  const { onAdd } = props;
   const { setPopularProducts, setNewProducts, setTopUsers } = actionDispatch(
     useDispatch()
   );
@@ -54,8 +60,8 @@ export default function HomePage() {
     <div className="homepage">
       <Statistics />
       <ShopBySport />
-      <PopularProducts />
-      <NewProducts />
+      <PopularProducts onAdd={onAdd} />
+      <NewProducts onAdd={onAdd} />
       <Advertisement />
       <ActiveUsers />
     </div>

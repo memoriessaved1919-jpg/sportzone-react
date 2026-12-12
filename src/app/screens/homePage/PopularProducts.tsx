@@ -7,6 +7,7 @@ import ProductCard from "../../components/productCard";
 import { retrievePopularProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { Product } from "../../../lib/types/product";
+import { CartItem } from "../../../lib/types/search";
 
 /** REDUX SLICE & SELECTOR **/
 const popularProductsRetriever = createSelector(
@@ -14,7 +15,12 @@ const popularProductsRetriever = createSelector(
   (popularProducts) => ({ popularProducts })
 );
 
-export default function PopularProducts() {
+interface PopularProductsProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function PopularProducts(props: PopularProductsProps) {
+  const { onAdd } = props;
   const history = useHistory();
   const { popularProducts } = useSelector(popularProductsRetriever);
 
@@ -42,6 +48,15 @@ export default function PopularProducts() {
                 views={product.productViews}
                 badge="HOT"
                 onClick={() => history.push(`/products/${product._id}`)}
+                onAddToCart={() =>
+                  onAdd({
+                    _id: product._id,
+                    quantity: 1,
+                    name: product.productName,
+                    price: product.productPrice,
+                    image: product.productImages[0],
+                  })
+                }
               />
             ))}
           </Box>

@@ -12,10 +12,12 @@ interface ProductCardProps {
   views?: number;
   badge?: string;
   onClick?: () => void;
+  onAddToCart?: () => void;
 }
 
 export default function ProductCard(props: ProductCardProps) {
-  const { name, price, image, collection, size, views, badge, onClick } = props;
+  const { name, price, image, collection, size, views, badge, onClick, onAddToCart } =
+    props;
 
   return (
     <Box className="sz-card product-card" onClick={onClick}>
@@ -27,6 +29,7 @@ export default function ProductCard(props: ProductCardProps) {
           aria-label="Add to cart"
           onClick={(e) => {
             e.stopPropagation(); // kartochka bosilishi (sahifaga o'tish) ishlamasin
+            if (onAddToCart) onAddToCart();
           }}
         >
           <AddShoppingCartIcon fontSize="small" />
