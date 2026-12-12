@@ -3,9 +3,7 @@ import { useHistory } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
 import { retrieveDealProduct } from "./selector";
-import { useGlobals } from "../../hooks/useGlobals";
-import { getSalePrice, Messages, serverApi } from "../../../lib/config";
-import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { getSalePrice, serverApi } from "../../../lib/config";
 
 /** REDUX SLICE & SELECTOR **/
 const dealProductRetriever = createSelector(
@@ -13,13 +11,7 @@ const dealProductRetriever = createSelector(
   (dealProduct) => ({ dealProduct })
 );
 
-interface AdvertisementProps {
-  setLoginOpen: (isOpen: boolean) => void;
-}
-
-export default function Advertisement(props: AdvertisementProps) {
-  const { setLoginOpen } = props;
-  const { authMember } = useGlobals();
+export default function Advertisement() {
   const { dealProduct } = useSelector(dealProductRetriever);
   const history = useHistory();
 
@@ -29,13 +21,7 @@ export default function Advertisement(props: AdvertisementProps) {
     : 0;
 
   /** HANDLERS **/
-  const dealHandler = async () => {
-    // Aksiya faqat ro'yxatdan o'tgan a'zolar uchun
-    if (!authMember) {
-      await sweetErrorHandling(new Error(Messages.error2));
-      setLoginOpen(true);
-      return;
-    }
+  const dealHandler = () => {
     history.push(dealProduct ? `/products/${dealProduct._id}` : "/products");
   };
 
@@ -44,7 +30,7 @@ export default function Advertisement(props: AdvertisementProps) {
       <Container>
         <Stack className="ads-box" direction="row">
           <Stack className="ads-text">
-            <Box className="ads-tag">Members only offer</Box>
+            <Box className="ads-tag">Limited offer</Box>
             <Box className="ads-title">
               Winter
               <br />
@@ -55,8 +41,8 @@ export default function Advertisement(props: AdvertisementProps) {
                 <>
                   {dealProduct.productName}: now{" "}
                   <b>₩{salePrice.toLocaleString()}</b>{" "}
-                  <s>₩{dealProduct.productPrice.toLocaleString()}</s>. Log in and
-                  grab it before it is gone.
+                  <s>₩{dealProduct.productPrice.toLocaleString()}</s>. Grab it before it
+                  is gone.
                 </>
               ) : (
                 "Fitness equipment and training wear on sale. Stay in shape all season long."

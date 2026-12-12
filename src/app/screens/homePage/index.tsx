@@ -30,11 +30,10 @@ const actionDispatch = (dispatch: Dispatch) => ({
 
 interface HomePageProps {
   onAdd: (item: CartItem) => void;
-  setLoginOpen: (isOpen: boolean) => void;
 }
 
 export default function HomePage(props: HomePageProps) {
-  const { onAdd, setLoginOpen } = props;
+  const { onAdd } = props;
   const { setPopularProducts, setNewProducts, setTopUsers, setDealProduct } =
     actionDispatch(useDispatch());
 
@@ -74,7 +73,7 @@ export default function HomePage(props: HomePageProps) {
       <ShopBySport />
       <PopularProducts onAdd={onAdd} />
       <NewProducts onAdd={onAdd} />
-      <Advertisement setLoginOpen={setLoginOpen} />
+      <Advertisement />
       <ActiveUsers />
     </div>
   );

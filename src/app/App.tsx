@@ -93,7 +93,7 @@ function App() {
           <HelpPage />
         </Route>
         <Route path="/">
-          <HomePage onAdd={onAdd} setLoginOpen={setLoginOpen} />
+          <HomePage onAdd={onAdd} />
         </Route>
       </Switch>
 
