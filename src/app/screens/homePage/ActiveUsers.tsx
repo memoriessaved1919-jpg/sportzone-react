@@ -19,7 +19,7 @@ export default function ActiveUsers() {
       <Container>
         <Stack className="section-head" direction="row">
           <Box className="section-title light">
-            Top <span>players</span>
+            Top <span>users</span>
           </Box>
           <Box className="section-sub">Most active SportZone members</Box>
         </Stack>
